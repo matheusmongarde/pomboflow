@@ -1,0 +1,137 @@
+/* Tokens: base do ZapFlow, com as cores chapadas e a letra leve do PomboFlow. */
+:root {
+  /* Superfícies */
+  --fundo: #f6f7f9;
+  --sidebar-bg: #f1f3f6;
+  --superficie: #ffffff;
+  --rebaixo: #eef0f4;
+  --hover: #f3f5f8;
+
+  /* Tintas de alto contraste */
+  --tinta-1: #111318;
+  --tinta-2: #525866;
+  --tinta-3: #868c98;
+
+  /* Linhas sutis */
+  --linha: #e6e8ee;
+  --linha-forte: #d5d9e2;
+
+  /* Ação primária */
+  --acao: #111318;
+  --acao-hover: #262a34;
+  --acao-suave: #edf0f5;
+  --acao-texto: #ffffff;
+
+  /* Acentos pastel */
+  --pastel-lilas: #d9c8ff;
+  --pastel-lilas-soft: #f1ebff;
+  --pastel-lilas-ink: #4c1d95;
+
+  --pastel-coral: #ffc0a8;
+  --pastel-coral-soft: #fff0ea;
+  --pastel-coral-ink: #9a3412;
+
+  --pastel-azul: #b5d5ff;
+  --pastel-azul-soft: #ebf3ff;
+  --pastel-azul-ink: #1d4ed8;
+
+  --pastel-menta: #b8f2d0;
+  --pastel-menta-soft: #e8fbf0;
+  --pastel-menta-ink: #047857;
+
+  --pastel-sol: #fce97d;
+  --pastel-sol-soft: #fef9d7;
+  --pastel-sol-ink: #854d0e;
+
+  --azul-eletrico: #4f6bff;
+  --lima: var(--c-marca);
+
+  /* Estados semânticos */
+  --ok: #059669;
+  --ok-suave: #e6f9f0;
+  --alerta: #c2410c;
+  --alerta-suave: #fff1e8;
+  --erro: #dc2626;
+  --erro-suave: #fef2f2;
+  --info: #2563eb;
+  --info-suave: #ebf3ff;
+
+  /* Tipografia */
+  --fonte-titulo: 'Onest Variable', system-ui, -apple-system, sans-serif;
+  --fonte-texto: 'Onest Variable', system-ui, -apple-system, sans-serif;
+  /* Sem fonte mono na interface: números e códigos curtos usam a fonte do texto
+     com algarismos de largura fixa. Só bloco de código de verdade (config, JSON) usa --fonte-codigo. */
+  --fonte-mono: var(--fonte-texto);
+  --fonte-codigo: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Raios generosos */
+  --raio-controle: 12px;
+  --raio-card: 20px;
+  --raio-pilula: 999px;
+
+  /* Camadas */
+  --z-base: 10;
+  --z-topo: 20;
+  --z-painel: 30;
+  --z-aviso: 50;
+
+  /* Sombras macias */
+  --sombra-card: 0 2px 10px -2px rgba(17, 19, 24, 0.04), 0 1px 2px rgba(17, 19, 24, 0.03);
+  --sombra-elevada: 0 12px 30px -10px rgba(17, 19, 24, 0.14);
+  --sombra-flutuante: 0 16px 40px -10px rgba(17, 19, 24, 0.28);
+}
+
+/* Modo escuro */
+[data-theme='dark'] {
+  --fundo: #111215;
+  --sidebar-bg: #15161a;
+  --superficie: #1c1e24;
+  --rebaixo: #242730;
+  --hover: #292d37;
+
+  --tinta-1: #f5f6f8;
+  --tinta-2: #a1a7b3;
+  --tinta-3: #6f7685;
+
+  --linha: #2a2d37;
+  --linha-forte: #3a3f4d;
+
+  --acao: var(--c-marca);
+  --acao-hover: var(--c-marca-2);
+  --acao-suave: #33261d;
+  --acao-texto: #111215;
+
+  --pastel-lilas: #32284a;
+  --pastel-lilas-soft: #262038;
+  --pastel-lilas-ink: #d9c8ff;
+
+  --pastel-coral: #45261e;
+  --pastel-coral-soft: #331d18;
+  --pastel-coral-ink: #ffc0a8;
+
+  --pastel-azul: #1f2f4d;
+  --pastel-azul-soft: #1a253b;
+  --pastel-azul-ink: #b5d5ff;
+
+  --pastel-menta: #183829;
+  --pastel-menta-soft: #152b21;
+  --pastel-menta-ink: #86efac;
+
+  --pastel-sol: #3d3518;
+  --pastel-sol-soft: #2e2814;
+  --pastel-sol-ink: #fde047;
+
+  --ok: #4ade80;
+  --ok-suave: #162e22;
+  --alerta: #fb923c;
+  --alerta-suave: #332016;
+  --erro: #f87171;
+  --erro-suave: #331919;
+  --info: #7aa2ff;
+  --info-suave: #1b2742;
+
+  --sombra-card: 0 4px 14px -4px rgba(0, 0, 0, 0.35);
+  --sombra-elevada: 0 16px 36px -10px rgba(0, 0, 0, 0.6);
+  --sombra-flutuante: 0 18px 42px -8px rgba(0, 0, 0, 0.75);
+}
+

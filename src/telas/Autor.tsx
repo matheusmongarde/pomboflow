@@ -1,0 +1,15 @@
+import { ArrowUpRight } from 'lucide-react'; import { Pombo } from '../pombo/Pombo'; import { Botao } from '../ui/base';
+export type QuemFez = { nome: string; foto?: string; x?: string; youtube?: string; instagram?: string };
+const MARCAS = { x: 'M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z', youtube: 'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z', instagram: 'M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zm0 2.2A4.8 4.8 0 0 0 2.2 7v10A4.8 4.8 0 0 0 7 21.800h10a4.8 4.8 0 0 0 4.8-4.800V7A4.8 4.8 0 0 0 17 2.200zM12 5.800a6.2 6.2 0 1 1 0 12.4 6.2 6.2 0 0 1 0-12.400zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm6.4-3.900a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.900z' };
+const REDES = [{ k: 'youtube', chama: 'Quer aprender a criar as coisas?', acao: 'Me siga no YouTube' }, { k: 'x', chama: 'Quer ficar por dentro das novidades?', acao: '' }, { k: 'instagram', chama: 'Tem novidade por lá também', acao: 'Me siga no Instagram' }] as const;
+const so = (u?: string) => (/^https:\/\//.test(u || '') ? u! : '');
+const arroba = (u: string) => new URL(u).pathname.split('/')[1] || '';
+export const temAutor = (a?: QuemFez) => Boolean(a?.nome && REDES.some((r) => so(a[r.k])));
+/** Quem fez o programa. Seguir é convite: nada aqui trava a entrada. */
+export function Autor({ a, marca }: { a: QuemFez; marca: string }) {
+  return <div className="autor"><div className="cab">{a.foto ? <img className="autor-foto" src={a.foto} alt={a.nome} /> : <Pombo tamanho={150} carta feliz />}<h1>{`Oi, eu sou ${a.nome}`}</h1><p className="fala">{`Eu fiz o ${marca} e ele é seu, de graça. Se quiser retribuir, o pedágio é me seguir.`}</p></div>
+    <ul>{REDES.filter((r) => so(a[r.k])).map((r) => <li key={r.k}><a href={r.k === 'x' ? `https://x.com/${arroba(a.x!)}?_intent=follow` : so(a[r.k])} target="_blank" rel="noopener noreferrer"><i className={`is-${r.k}`}><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden><path d={MARCAS[r.k]} /></svg></i><span><small>{r.chama}</small><strong>{r.k === 'x' ? `Follow @${arroba(a.x!)}` : r.acao}</strong></span><ArrowUpRight size={18} aria-hidden /></a></li>)}</ul></div>;
+}
+export const Chegada = ({ a, marca, segue }: { a: QuemFez; marca: string; segue: () => void }) => <main className="porta"><section className="porta-c"><Autor a={a} marca={marca} /><Botao tipo="forte" onClick={segue}>{`Entrar no ${marca}`}</Botao></section></main>;
+/** O mesmo convite, como módulo do menu. */
+export const TelaAutor = ({ conta }: { conta: { marca: { nome: string; autor?: QuemFez } } }) => (temAutor(conta.marca.autor) ? <div className="autor-tela"><section className="porta-c"><Autor a={conta.marca.autor!} marca={conta.marca.nome} /></section></div> : null);

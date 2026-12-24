@@ -1,0 +1,41 @@
+{
+  "name": "pomboflow",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "node server/index.mjs",
+    "redefinir-senha": "node scripts/redefinir-senha.mjs",
+    "desligar-etapas": "node scripts/desligar-etapas.mjs",
+    "restaurar": "node scripts/restaurar.mjs",
+    "idiomas": "node idiomas/junta.mjs -v"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "@fontsource-variable/onest": "^5.3.2",
+    "express": "^5.1.0",
+    "imapflow": "^2.15.2",
+    "lucide-react": "^0.511.0",
+    "mailauth": "^8.2.3",
+    "mailparser": "^3.15.9",
+    "nodemailer": "^11.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "smtp-server": "^3.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

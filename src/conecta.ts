@@ -1,0 +1,14 @@
+// Como cada programa de IA se liga ao MCP daqui. Cada um escreve de um jeito: conferido na documentação oficial em dezembro de 2026.
+export type Passo = { diz: string; codigo?: string }; export type Programa = { id: string; nome: string; publico?: boolean; passos: (base: string, chave: string) => Passo[] };
+const J = (x: unknown) => JSON.stringify(x, null, 2); const url = (b: string) => `${b}/mcp`; const cab = (c: string) => ({ Authorization: `Bearer ${c}` });
+export const PROGRAMAS: Programa[] = [
+  { id: 'claude-code', nome: 'Claude Code', passos: (b, c) => [{ diz: 'Cole no terminal:', codigo: `claude mcp add --transport http pomboflow ${url(b)} --header "Authorization: Bearer ${c}"` }] },
+  { id: 'codex', nome: 'Codex', passos: (b, c) => [{ diz: 'Cole no fim do arquivo ~/.codex/config.toml. Vale para o terminal, a extensão e o app do ChatGPT no computador:', codigo: `[mcp_servers.pomboflow]\nurl = "${url(b)}"\nhttp_headers = { "Authorization" = "Bearer ${c}" }` }] },
+  { id: 'claude', nome: 'Claude (app e site)', publico: true, passos: (b, c) => [{ diz: 'Em Conectores, adicione um conector personalizado com este endereço:', codigo: url(b) }, { diz: 'No modo de entrada, escolha API key com envio em "Authorization: Bearer" e cole a chave:', codigo: c }] },
+  { id: 'openclaw', nome: 'OpenClaw', passos: (b, c) => [{ diz: 'Cole no terminal:', codigo: `openclaw mcp add pomboflow --url ${url(b)} --transport streamable-http --header 'Authorization=Bearer ${c}' --no-probe` }, { diz: 'Ou junte ao arquivo ~/.openclaw/openclaw.json:', codigo: J({ mcp: { servers: { pomboflow: { url: url(b), transport: 'streamable-http', headers: cab(c) } } } }) }] },
+  { id: 'cursor', nome: 'Cursor', passos: (b, c) => [{ diz: 'Junte ao arquivo ~/.cursor/mcp.json:', codigo: J({ mcpServers: { pomboflow: { url: url(b), headers: cab(c) } } }) }] },
+  { id: 'vscode', nome: 'VS Code e Copilot', passos: (b, c) => [{ diz: 'Junte ao arquivo ~/.copilot/mcp-config.json:', codigo: J({ mcpServers: { pomboflow: { type: 'http', url: url(b), headers: cab(c), tools: ['*'] } } }) }] },
+  { id: 'antigravity', nome: 'Antigravity (Google)', passos: (b, c) => [{ diz: 'Cole no terminal:', codigo: `agy mcp add --type http -H "Authorization: Bearer ${c}" pomboflow ${url(b)}` }] },
+  { id: 'gemini', nome: 'Gemini CLI', passos: (b, c) => [{ diz: 'Cole no terminal:', codigo: `gemini mcp add --transport http --scope user --header "Authorization: Bearer ${c}" pomboflow ${url(b)}` }] },
+  { id: 'opencode', nome: 'OpenCode', passos: (b, c) => [{ diz: 'Junte ao arquivo ~/.config/opencode/opencode.json:', codigo: J({ mcp: { servers: { pomboflow: { type: 'remote', url: url(b), oauth: false, headers: cab(c) } } } }) }] },
+  { id: 'outro', nome: 'Outro programa', passos: (b, c) => [{ diz: 'Serve qualquer programa que aceite MCP por HTTP. Endereço:', codigo: url(b) }, { diz: 'Cabeçalho:', codigo: `Authorization: Bearer ${c}` }] }];

@@ -1,0 +1,21 @@
+[Unit]
+Description=PomboFlow, CRM de e-mail
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pomboflow
+WorkingDirectory=/opt/pomboflow
+Environment=NODE_ENV=production PORT=4280 HOST=127.0.0.1 ATRAS_DE_PROXY=1 PASTA_DADOS=/var/lib/pomboflow
+ExecStart=/usr/bin/node server/index.mjs
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/pomboflow
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+import { defineConfig, type Plugin } from 'vite'; import react from '@vitejs/plugin-react'; import fs from 'node:fs'; import { transforma } from './idiomas/transforma.mjs';
+const idiomas = (): Plugin => { const tem = new Set(Object.keys(JSON.parse(fs.readFileSync(new URL('./idiomas/en.json', import.meta.url), 'utf8')))); return { name: 'idiomas', enforce: 'pre', transform(codigo, id) { const f = id.split('?')[0]; if (!/\/src\/.*\.tsx?$/.test(f) || /idioma\.ts$|pombo\/open-bot/.test(f)) return; const r = transforma(codigo, f, (k: string) => tem.has(k)); return r.codigo === codigo ? undefined : { code: r.codigo, map: null }; } }; };
+// No desenvolvimento a tela roda na 5180 e conversa com o servidor na 4280.
+export default defineConfig({ plugins: [idiomas(), react()], server: { port: 5180, proxy: { '/api': { target: 'http://127.0.0.1:4280', changeOrigin: true, configure: (p) => p.on('proxyReq', (r) => { r.setHeader('origin', 'http://127.0.0.1:4280'); }) } } } });
